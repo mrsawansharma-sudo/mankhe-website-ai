@@ -23,7 +23,7 @@ export default function About() {
     <div className="bg-mankhe-canvas text-mankhe-text min-h-screen pt-32 pb-24 border-t-8 border-mankhe-leaf">
       <SEO 
         title="Contact | The MANKHE Team"
-        description="Meet the founders and architects of the Chhattisgarh Regeneration Project. Sawan Sharma, Trilok Sahu, and Rahul Singh Thakur."
+        description="Meet the founders and architects of the Chhattisgarh Regeneration Project. Sawan Sharma and Trilok Sahu."
         canonical="https://mankhe.com/about"
       />
       
@@ -144,7 +144,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* SECTION 4: THE ARCHITECTS - THREE JOURNEYS */}
+      {/* SECTION 4: THE ARCHITECTS - CORE TEAM */}
       <section className="py-20 md:py-32 px-6 bg-mankhe-canvas">
         <div className="max-w-7xl mx-auto">
           <motion.div {...fadeInUp} className="mb-16 text-center">
@@ -152,7 +152,7 @@ export default function About() {
             <h2 className="text-5xl md:text-7xl font-serif font-black text-mankhe-forest">Core Team.</h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
             {[
               {
                 name: "Sawan Sharma",
@@ -177,18 +177,6 @@ export default function About() {
                   { label: "Mobilization", value: "Grassroots movement lead across 370+ Panchayats" }
                 ],
                 img: "/trilok.jpeg?v=1"
-              },
-              {
-                name: "Rahul Singh Thakur",
-                role: "Head of Design and Production",
-                quote: "A house is a shelter, but fertile soil is a future. My work is to build the structures that allow nature to rebuild itself.",
-                journey: "Rahul brings the discipline of large-scale infrastructure to MANKHE. With extensive experience working on the Pradhan Mantri Awas Yojana (PMAY) across various Municipal Corporations and Panchayats in Dhamtari, he understands the intricacies of government-scale execution. He has spent his career designing and overseeing housing for the masses, and he now applies that same structural rigor to the Chhattisgarh Regeneration Project, ensuring that our decentralized units are as solid as the homes he has built for thousands.",
-                vitals: [
-                  { label: "Education", value: "Bachelor of Architecture (B.Arch)" },
-                  { label: "Experience", value: "Specialist in PMAY project execution & urban planning" },
-                  { label: "Expertise", value: "Decentralized infrastructure & material sustainability" }
-                ],
-                img: "/rahul.jpeg?v=1"
               }
             ].map((founder, i) => (
               <motion.div 
