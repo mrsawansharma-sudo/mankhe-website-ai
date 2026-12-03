@@ -164,7 +164,7 @@ export default function About() {
                   { label: "Core Skills", value: "Global Carbon Platforms & Environmental Laws" },
                   { label: "Technical Power", value: "dMRV & Google Earth Engine (GEE) mapping" }
                 ],
-                img: "/sawan.jpg?v=1"
+                img: "/assets/aistudio/E00CFD1C-5A4C-43B1-86F7-45B3B3EBB7F3_e5a854e7.png"
               },
               {
                 name: "Trilok Sahu",

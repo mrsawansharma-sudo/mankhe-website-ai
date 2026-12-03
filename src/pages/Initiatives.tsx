@@ -1,10 +1,17 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink, Newspaper } from 'lucide-react';
+import SEO from '../components/SEO';
+import { PRESS_COVERAGE } from '../data/pressCoverage';
 
 export default function Initiatives() {
   return (
     <div className="bg-mankhe-canvas text-mankhe-text min-h-screen pt-32 pb-24">
+      <SEO 
+        title="Initiatives & News | MANKHE"
+        description="Explore MANKHE's ecosystem initiatives, Chhattisgarh Regeneration Project, and verified press coverage across Dhamtari and national media."
+        canonical="https://mankhe.com/initiatives"
+      />
       <div className="max-w-7xl mx-auto px-6">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -67,6 +74,74 @@ export default function Initiatives() {
             </div>
           </motion.div>
         </div>
+
+        {/* Press & Media Coverage */}
+        <section id="news" className="mt-28 pt-16 border-t border-mankhe-forest/10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          >
+            <div>
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.25em] text-mankhe-leaf font-bold mb-3">
+                <Newspaper size={15} />
+                <span>In the News & Official Releases</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-serif font-black text-mankhe-forest">
+                Press & Recognition
+              </h2>
+            </div>
+            <p className="text-base text-mankhe-earth/80 max-w-md">
+              National press, Chhattisgarh government announcements, and district spotlight features on Dhamtari’s carbon agriculture movement.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {PRESS_COVERAGE.map((article, index) => (
+              <motion.a
+                key={article.id}
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.06 }}
+                className="group bg-white rounded-3xl p-8 border border-mankhe-forest/10 hover:border-mankhe-leaf/60 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2 text-xs font-mono text-mankhe-earth/70">
+                    <span className="font-bold text-mankhe-leaf">{article.source}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.dateOrLabel}</span>
+                  </div>
+
+                  <h3 className="text-2xl font-serif font-bold text-mankhe-forest group-hover:text-mankhe-leaf transition-colors leading-snug">
+                    {article.title}
+                  </h3>
+
+                  {article.subtitle && (
+                    <p className="text-sm font-medium text-mankhe-earth/80 leading-snug">
+                      {article.subtitle}
+                    </p>
+                  )}
+
+                  <p className="text-sm text-mankhe-text/75 leading-relaxed">
+                    {article.summary}
+                  </p>
+                </div>
+
+                <div className="pt-6 mt-6 border-t border-mankhe-forest/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-mankhe-forest group-hover:text-mankhe-leaf transition-colors">
+                  <span>Read Full Article</span>
+                  <ExternalLink size={16} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

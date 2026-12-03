@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
-import { ArrowRight, Leaf, Shield, Target, Users, Map as MapIcon, Sprout, Droplets, TreeDeciduous, Zap, Globe } from 'lucide-react';
+import { ArrowRight, ExternalLink, Leaf, Shield, Target, Users, Map as MapIcon, Sprout, Droplets, TreeDeciduous, Zap, Globe } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { PRESS_COVERAGE } from '../data/pressCoverage';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -169,6 +170,60 @@ export default function Home() {
                 <img src="/startup-india.png" alt="Startup India" className="h-12 md:h-20 w-auto shrink-0 object-contain transition-transform duration-300 hover:scale-105" />
                 <img src="/dhamtari.jpg" alt="Dhamtari District" className="h-16 md:h-24 w-auto shrink-0 object-contain transition-transform duration-300 hover:scale-105 mix-blend-multiply" />
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6.8 - IN THE NEWS */}
+      <section className="py-24 px-6 bg-white/60 border-b border-mankhe-forest/10">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.25em] text-mankhe-leaf font-bold mb-2">
+                Press & Recognition
+              </p>
+              <h2 className="text-4xl font-serif font-black text-mankhe-forest">
+                In the News
+              </h2>
+            </div>
+            <Link
+              to="/news"
+              className="inline-flex items-center gap-2 text-sm font-bold text-mankhe-leaf hover:text-mankhe-forest transition-colors"
+            >
+              <span>View all coverage</span>
+              <ArrowRight size={16} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PRESS_COVERAGE.map((article) => (
+              <a
+                key={article.id}
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-mankhe-canvas p-6 rounded-2xl border border-mankhe-forest/10 hover:border-mankhe-leaf/60 hover:shadow-lg transition-all flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs text-mankhe-earth/70">
+                    <span className="font-bold text-mankhe-leaf">{article.source}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.dateOrLabel}</span>
+                  </div>
+                  <h3 className="text-lg font-serif font-bold text-mankhe-forest group-hover:text-mankhe-leaf transition-colors leading-snug">
+                    {article.title}
+                  </h3>
+                  <p className="text-xs text-mankhe-text/75 leading-relaxed line-clamp-3">
+                    {article.summary}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-mankhe-forest/10 flex items-center justify-between text-xs font-bold text-mankhe-forest group-hover:text-mankhe-leaf transition-colors">
+                  <span>Read Story</span>
+                  <ExternalLink size={14} />
+                </div>
+              </a>
             ))}
           </div>
         </div>

@@ -18,6 +18,7 @@ import {
   ArrowUpRight
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import { PRESS_COVERAGE } from '../data/pressCoverage';
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -29,8 +30,8 @@ const fadeInUp = {
 // Configurable verified external profile links for Sawan Sharma
 // Edit these URLs to point to your exact personal profile handles as needed:
 export const SAWAN_PROFILE_CONFIG = {
-  // Professional photograph placeholder. Replace '/sawan.jpg' with your custom photo path or URL.
-  photoUrl: '/sawan.jpg',
+  // Professional photograph for Sawan Sharma
+  photoUrl: '/assets/aistudio/E00CFD1C-5A4C-43B1-86F7-45B3B3EBB7F3_e5a854e7.png',
   // Official Personal LinkedIn URL for Sawan Sharma:
   linkedInUrl: 'https://www.linkedin.com/in/sawan-sharma-53395b230/',
   // Official Email contact:
@@ -88,7 +89,7 @@ export default function SawanSharma() {
         "jobTitle": "Founder & Director",
         "description": "Sawan Sharma is a climate entrepreneur, civil engineer and Founder & Director of MANKHE Private Limited, a climate-tech company based in Dhamtari, Chhattisgarh, India, working on carbon removal, biochar, soil regeneration, carbon agriculture and farmer-led climate projects.",
         "url": "https://mankhe.com/sawan-sharma",
-        "image": "https://mankhe.com/sawan.jpg",
+        "image": "https://mankhe.com/assets/aistudio/E00CFD1C-5A4C-43B1-86F7-45B3B3EBB7F3_e5a854e7.png",
         "sameAs": [
           "https://www.linkedin.com/in/sawan-sharma-53395b230/"
         ],
@@ -171,11 +172,11 @@ export default function SawanSharma() {
         ogType="profile"
         ogTitle="Sawan Sharma | Founder & Director, MANKHE"
         ogDescription="Climate entrepreneur and Founder & Director of MANKHE, working on carbon removal, biochar, soil regeneration and carbon agriculture from Chhattisgarh."
-        ogImage="https://mankhe.com/sawan.jpg"
+        ogImage="https://mankhe.com/assets/aistudio/E00CFD1C-5A4C-43B1-86F7-45B3B3EBB7F3_e5a854e7.png"
         twitterCard="summary_large_image"
         twitterTitle="Sawan Sharma | Founder & Director, MANKHE"
         twitterDescription="Climate entrepreneur and Founder & Director of MANKHE, working on carbon removal, biochar, soil regeneration and carbon agriculture from Chhattisgarh."
-        twitterImage="https://mankhe.com/sawan.jpg"
+        twitterImage="https://mankhe.com/assets/aistudio/E00CFD1C-5A4C-43B1-86F7-45B3B3EBB7F3_e5a854e7.png"
         exactTitle={true}
         schema={schemaData}
       />
@@ -508,13 +509,34 @@ export default function SawanSharma() {
             </div>
           </div>
 
-          <div className="p-8 rounded-2xl bg-mankhe-canvas border border-dashed border-mankhe-forest/20 text-center space-y-3">
-            <p className="text-base text-mankhe-forest font-medium">
-              Verified public appearances, research publications, and conference proceedings will be indexed here as they are published.
-            </p>
-            <p className="text-xs text-mankhe-earth/70 font-mono">
-              In accordance with editorial standards, this section strictly features authenticated third-party coverage and verified proceedings.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {PRESS_COVERAGE.map((item) => (
+              <a
+                key={item.id}
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-6 rounded-2xl bg-mankhe-canvas border border-mankhe-forest/10 hover:border-mankhe-leaf transition-all flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-mankhe-earth/75">
+                    <span className="font-bold text-mankhe-leaf">{item.source}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{item.dateOrLabel}</span>
+                  </div>
+                  <h3 className="font-serif font-bold text-lg text-mankhe-forest group-hover:text-mankhe-leaf transition-colors leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-mankhe-text/75 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+                <div className="pt-4 mt-4 border-t border-mankhe-forest/10 flex items-center gap-1.5 text-xs font-bold text-mankhe-leaf">
+                  <span>Read Feature</span>
+                  <ExternalLink size={14} />
+                </div>
+              </a>
+            ))}
           </div>
         </motion.section>
 
